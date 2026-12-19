@@ -1,0 +1,49 @@
+
+.custom-card {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.custom-card.hoverable:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.custom-card.padding-small {
+  padding: 12px;
+}
+
+.custom-card.padding-medium {
+  padding: 20px;
+}
+
+.custom-card.padding-large {
+  padding: 28px;
+}
+
+.card-header {
+  margin-bottom: 15px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.card-subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.card-content {
+  color: #475569;
+  font-size: 14px;
+}

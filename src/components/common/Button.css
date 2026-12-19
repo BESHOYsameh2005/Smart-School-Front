@@ -1,0 +1,100 @@
+
+.custom-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  border: none;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease,
+              transform 0.15s ease,
+              box-shadow 0.2s ease;
+}
+
+/* Sizes */
+.custom-button.small {
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+.custom-button.medium {
+  padding: 10px 20px;
+  font-size: 14px;
+}
+
+.custom-button.large {
+  padding: 12px 24px;
+  font-size: 16px;
+}
+
+/* Primary Button */
+.custom-button.primary {
+  background-color: #17366f;
+  color: #ffffff;
+}
+
+.custom-button.primary:hover:not(:disabled) {
+  background-color: #102954;
+}
+
+/* Secondary Button */
+.custom-button.secondary {
+  background-color: #eaf1ff;
+  color: #1e40af;
+}
+
+.custom-button.secondary:hover:not(:disabled) {
+  background-color: #dbeafe;
+}
+
+/* Danger Button */
+.custom-button.danger {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.custom-button.danger:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+/* Active State */
+.custom-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Keyboard Focus */
+.custom-button:focus-visible {
+  outline: 3px solid #93b4f5;
+  outline-offset: 3px;
+}
+
+/* Disabled State */
+.custom-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Loading Spinner */
+.button-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: button-spin 0.7s linear infinite;
+}
+
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

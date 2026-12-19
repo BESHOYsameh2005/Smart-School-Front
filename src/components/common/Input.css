@@ -1,0 +1,71 @@
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.input-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.required-mark {
+  color: #dc2626;
+}
+
+.custom-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 11px 14px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 14px;
+  color: #1e293b;
+
+  outline: none;
+  box-sizing: border-box;
+  background-color: #ffffff;
+
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease,
+              background-color 0.2s ease;
+}
+
+.custom-input:focus {
+  border-color: #2868cc;
+  box-shadow: 0 0 0 3px rgba(40, 104, 204, 0.12);
+}
+
+.custom-input::placeholder {
+  color: #94a3b8;
+}
+
+.custom-input:disabled {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.custom-input.input-error {
+  border-color: #dc2626;
+}
+
+.custom-input.input-error:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.input-error-message {
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.custom-input:focus-visible {
+  outline: none;
+}

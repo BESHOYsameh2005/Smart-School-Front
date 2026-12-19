@@ -1,0 +1,134 @@
+.header {
+  height: 63px;
+  min-height: 63px;
+  padding: 0 35px 0 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+
+  background: transparent;
+  border-bottom: none;
+}
+
+/* ===== Search ===== */
+.header-search {
+  width: 450px;
+  max-width: 100%;
+  height: 44px;
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+
+  background-color: #ffffff;
+  border: 1px solid #e3ecf8;
+  border-radius: 22px;
+  box-shadow: 0 2px 6px rgba(36, 84, 150, 0.06);
+}
+
+.header-search svg {
+  flex-shrink: 0;
+}
+
+.header-search input {
+  flex: 1;
+  min-width: 0;
+
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: #142f63;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.header-search input::placeholder {
+  color: #6577a3;
+  opacity: 1;
+}
+
+/* ===== Right side ===== */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.notification-button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.header-divider {
+  width: 1px;
+  height: 28px;
+  background-color: #c9d5e6;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+}
+
+.header-user > svg:first-child {
+  flex-shrink: 0;
+}
+
+.header-user-name {
+  margin-right: 3px;
+
+  color: #142f63;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .header {
+    padding: 0 18px;
+  }
+
+  .header-search {
+    width: 280px;
+  }
+
+  .header-actions {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-search {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .header-search input {
+    display: none;
+  }
+
+  .header-user-name,
+  .header-user > svg:last-child {
+    display: none;
+  }
+}

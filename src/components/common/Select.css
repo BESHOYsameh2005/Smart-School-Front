@@ -1,0 +1,59 @@
+
+.select-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.select-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.custom-select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: white;
+  color: #374151;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.custom-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.custom-select:disabled {
+  background-color: #f3f4f6;
+  cursor: not-allowed;
+}
+
+.custom-select.select-error {
+  border-color: #dc2626;
+}
+
+.select-error-message {
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.required-mark {
+  color: #dc2626;
+}
+
+.custom-select:focus-visible {
+  outline: 2px solid #93b4f5;
+  outline-offset: 2px;
+}
+
+.custom-select.select-error:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
