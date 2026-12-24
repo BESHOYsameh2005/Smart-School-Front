@@ -1,4 +1,6 @@
 import { NavLink, useLocation } from "react-router-dom";
+import type { LucideIcon } from "lucide-react";
+import { Headphones } from "lucide-react";
 import "./Sidebar.css";
 
 import logo from "../../assets/images/logo.svg";
@@ -10,6 +12,14 @@ import attendanceIcon from "../../assets/images/attendance.svg";
 import reportsIcon from "../../assets/images/reports.svg";
 import settingsIcon from "../../assets/images/settings.svg";
 import logoutIcon from "../../assets/images/Logout.svg";
+import userIcon from "../../assets/images/user-icon.svg";
+
+type NavItem = {
+  title: string;
+  path: string | null;
+  icon: string | LucideIcon;
+  badge?: number;
+};
 
 function Sidebar() {
   const location = useLocation();
@@ -17,19 +27,24 @@ function Sidebar() {
   const isStudent = location.pathname.startsWith("/student/");
   const isTeacher = location.pathname.startsWith("/teacher/");
 
-  const studentItems = [
+  // Student nav items in Figma order
+  const studentItems: NavItem[] = [
     { title: "Dashboard", path: "/student/dashboard", icon: dashboardIcon },
-    { title: "My Attendance", path: "/student/attendance", icon: attendanceIcon },
+    { title: "My Courses", path: null, icon: classesIcon },
     { title: "My Grades", path: "/student/grades", icon: gradeIcon },
-    { title: "Early Warning", path: "/student/early-warning", icon: reportsIcon },
+    { title: "Attendance", path: "/student/attendance", icon: attendanceIcon },
+    { title: "AI Tutor", path: null, icon: Headphones },
+    { title: "Early Warning", path: "/student/early-warning", icon: reportsIcon, badge: 2 },
+    { title: "My Profile", path: null, icon: userIcon },
+    { title: "Settings", path: null, icon: settingsIcon },
   ];
 
-  const teacherItems = [
+  const teacherItems: NavItem[] = [
     { title: "Dashboard", path: "/teacher/dashboard", icon: dashboardIcon },
     { title: "Grade Entry", path: "/teacher/grades", icon: gradeIcon },
   ];
 
-  const affairsItems = [
+  const affairsItems: NavItem[] = [
     { title: "Dashboard", path: "/student-affairs/dashboard", icon: dashboardIcon },
     { title: "Grade Entry", path: null, icon: gradeIcon },
     { title: "My Classes", path: null, icon: classesIcon },
@@ -38,20 +53,24 @@ function Sidebar() {
     { title: "Settings", path: null, icon: settingsIcon },
   ];
 
-  const menuItems = isStudent
-    ? studentItems
-    : isTeacher
-    ? teacherItems
-    : affairsItems;
+  const menuItems = isStudent ? studentItems : isTeacher ? teacherItems : affairsItems;
 
   const handleLogout = () => {
-    // سيتم ربط تسجيل الخروج بنظام Authentication الموجود بالمشروع.
+    // Logout will be connected to the project's existing authentication.
     console.log("Logout clicked");
+  };
+
+  const renderIcon = (icon: NavItem["icon"]) => {
+    if (typeof icon === "string") {
+      return <img src={icon} alt="" className="nav-icon" />;
+    }
+    const Icon = icon;
+    return <Icon className="nav-icon-svg" aria-hidden="true" />;
   };
 
   return (
     <aside className="sidebar">
-      {/* الصورة الزخرفية تحت (القبعة + الموجات) */}
+      {/* Decorative bottom art (cap + waves) */}
       <div className="sidebar-art" aria-hidden="true" />
 
       {/* Logo + Nav */}
@@ -64,10 +83,13 @@ function Sidebar() {
           {menuItems.map((item) => {
             const content = (
               <>
-                <span className="nav-icon-wrap">
-                  <img src={item.icon} alt="" className="nav-icon" />
-                </span>
+                <span className="nav-icon-wrap">{renderIcon(item.icon)}</span>
                 <span className="nav-label">{item.title}</span>
+                {item.badge !== undefined && (
+                  <span className="nav-badge" aria-label={`${item.badge} alerts`}>
+                    {item.badge}
+                  </span>
+                )}
               </>
             );
 
@@ -76,9 +98,7 @@ function Sidebar() {
                 key={item.title}
                 to={item.path}
                 end
-                className={({ isActive }) =>
-                  isActive ? "nav-item active" : "nav-item"
-                }
+                className={({ isActive }) => (isActive ? "nav-item active" : "nav-item")}
               >
                 {content}
               </NavLink>
@@ -98,11 +118,7 @@ function Sidebar() {
 
       {/* Logout */}
       <div className="sidebar-footer">
-        <button
-          type="button"
-          className="sidebar-logout"
-          onClick={handleLogout}
-        >
+        <button type="button" className="sidebar-logout" onClick={handleLogout}>
           <span className="logout-icon-wrap">
             <img src={logoutIcon} alt="" />
           </span>
