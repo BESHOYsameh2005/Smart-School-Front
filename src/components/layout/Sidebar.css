@@ -1,4 +1,4 @@
-/* Figma: 220 × 900 */
+/* Figma: 220 x 900 */
 .sidebar {
   position: relative;
   width: 220px;
@@ -16,7 +16,7 @@
   z-index: 2;
 }
 
-/* ---------- الصورة الزخرفية تحت (220 × 280) ---------- */
+/* ---------- Decorative bottom art (220 x 280) ---------- */
 .sidebar-art {
   position: absolute;
   left: 0;
@@ -36,7 +36,7 @@
   pointer-events: none;
 }
 
-/* ---------- Logo + Nav (195 × 352, gap 28) ---------- */
+/* ---------- Logo + Nav (195 x 352, gap 28) ---------- */
 .sidebar-top {
   position: relative;
   width: 100%;
@@ -47,7 +47,7 @@
   z-index: 1;
 }
 
-/* Logo: 195 × 40, padding 0 4px */
+/* Logo: 195 x 40, padding 0 4px */
 .sidebar-logo {
   width: 100%;
   height: 40px;
@@ -75,7 +75,7 @@
   gap: 4px;
 }
 
-/* Nav item: 195 × 44, padding 0 12, gap 14, radius 6 */
+/* Nav item: 195 x 44, padding 0 12, gap 14, radius 6 */
 .nav-item {
   position: relative;
   width: 100%;
@@ -98,7 +98,7 @@
   transition: background-color 0.2s ease;
 }
 
-/* الأيقونة: إطار 20×20 والصورة جواه 26×26 بإزاحة -3px */
+/* Icon: 20x20 frame, image inside is 26x26 offset -3px */
 .nav-icon-wrap {
   position: relative;
   flex: none;
@@ -126,7 +126,7 @@
   background-color: #E7F0FD;
 }
 
-/* Active: bg #D8E6FB, radius 12, شريط غامق على الشمال */
+/* Active: bg #D8E6FB, radius 12, dark bar on the left */
 .nav-item.active {
   background-color: #D8E6FB;
   border-radius: 12px;
@@ -140,7 +140,7 @@
   cursor: default;
 }
 
-/* ---------- Logout (195 × 61: padding-top 17px + زرار 44px) ---------- */
+/* ---------- Logout (195 x 61: padding-top 17px + 44px button) ---------- */
 .sidebar-footer {
   position: relative;
   width: 100%;
@@ -195,9 +195,107 @@
   display: block;
 }
 
+
+/* ---------- Extra nav pieces (icon from lucide, badge) ---------- */
+.nav-icon-wrap .nav-icon-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  color: inherit;
+}
+
+.nav-item.active .nav-icon-svg {
+  color: #142F63;
+}
+
+.nav-badge {
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #2861C9;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* ---------- Responsive: icon-only rail on tablets/phones ---------- */
 @media (max-width: 768px) {
   .sidebar {
-    width: 220px;
-    min-width: 220px;
+    width: 72px;
+    min-width: 72px;
+    padding: 18px 10px;
+    align-items: center;
+  }
+
+  .sidebar-art,
+  .sidebar-logo {
+    display: none;
+  }
+
+  .sidebar-top,
+  .sidebar-nav {
+    align-items: center;
+  }
+
+  .sidebar-top {
+    width: 100%;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .nav-item {
+    width: 48px;
+    height: 44px;
+    justify-content: center;
+    padding: 0;
+    gap: 0;
+  }
+
+  .nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .nav-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 10px;
+    line-height: 16px;
+  }
+
+  .sidebar-footer {
+    height: auto;
+    padding-top: 12px;
+    align-items: center;
+  }
+
+  .sidebar-logout {
+    position: relative;
+    width: 48px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .sidebar-logout > span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
   }
 }
