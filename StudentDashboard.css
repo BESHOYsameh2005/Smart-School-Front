@@ -1,0 +1,489 @@
+.student-dashboard {
+  --navy: #0b2a5b;
+  --blue: #1d5fc4;
+  --soft: #eaf2fd;
+  --line: #e3ecf8;
+  --muted: #5b6b85;
+  container-type: inline-size;
+  direction: ltr;
+  text-align: left;
+  background: #f7faff;
+  color: var(--navy);
+  font-family: Poppins, "Segoe UI", sans-serif;
+  font-size: 14px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.student-dashboard * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.page-content .student-dashboard h1 {
+  font-size: clamp(20px, 3.2cqi, 28px);
+  line-height: 1.25;
+  color: var(--navy);
+  margin: 0;
+}
+
+.page-content .student-dashboard p {
+  font-size: inherit;
+  color: inherit;
+}
+
+.student-dashboard h2 {
+  font-size: clamp(14px, 1.6cqi, 16px);
+  color: var(--navy);
+}
+
+.student-dashboard h3 {
+  font-size: 13px;
+  color: var(--navy);
+}
+
+.student-dashboard a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.student-dashboard ul {
+  list-style: none;
+}
+
+.student-dashboard .sd-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Welcome banner ---------- */
+.student-dashboard .sd-welcome {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #f4f8ff, #d6e7fc);
+  border-radius: 14px;
+  padding: 14px clamp(16px, 2.6cqi, 28px) 18px;
+  margin-bottom: 16px;
+}
+
+.student-dashboard .sd-welcome p {
+  margin: 4px 0 14px;
+}
+
+.student-dashboard .sd-overall {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 65%;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.student-dashboard .sd-overall .sd-track {
+  flex: 1;
+}
+
+.student-dashboard .sd-hero-img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  max-width: 40%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.student-dashboard .sd-track {
+  height: 6px;
+  background: #dbe7f8;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.student-dashboard .sd-track div {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 9px;
+}
+
+.student-dashboard .sd-btn {
+  background: var(--navy);
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ---------- Cards ---------- */
+.student-dashboard .sd-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(12px, 1.6cqi, 16px);
+  box-shadow: 0 3px 12px #0b2a5b0a;
+}
+
+/* ---------- Stats row ---------- */
+.student-dashboard .sd-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.student-dashboard .sd-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.student-dashboard .sd-stat strong {
+  font-size: clamp(20px, 2.2cqi, 26px);
+}
+
+.student-dashboard .sd-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+/* ---------- Main grid ---------- */
+.student-dashboard .sd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.student-dashboard .sd-courses {
+  grid-column: span 2;
+}
+
+.student-dashboard .sd-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.student-dashboard .sd-heading-end {
+  margin-left: auto;
+}
+
+.student-dashboard .sd-muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ---------- Courses ---------- */
+.student-dashboard .sd-course-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.student-dashboard .sd-course {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+}
+
+.student-dashboard .sd-course img {
+  width: 100%;
+  height: clamp(70px, 9cqi, 96px);
+  object-fit: contain;
+  background: #eaf3fe;
+  border-radius: 8px;
+}
+
+.student-dashboard .sd-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.student-dashboard .sd-badge {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 3px 9px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.student-dashboard .sd-badge.blue {
+  background: var(--soft);
+  color: var(--navy);
+}
+
+.student-dashboard .sd-badge.navy {
+  background: var(--navy);
+  color: #fff;
+}
+
+.student-dashboard .sd-badge.amber {
+  background: #fdf0d5;
+  color: #8a5a00;
+}
+
+/* ---------- AI tutor card ---------- */
+.student-dashboard .sd-tutor {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff, #d8e8fd);
+}
+
+.student-dashboard .sd-tutor h2,
+.student-dashboard .sd-tutor p {
+  max-width: 58%;
+  margin: 14px 0 0;
+}
+
+.student-dashboard .sd-tutor p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.student-dashboard .sd-tutor .sd-btn {
+  margin-top: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.student-dashboard .sd-tutor img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 40%;
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Third column ---------- */
+.student-dashboard .sd-third {
+  display: flex;
+  flex-direction: column;
+}
+
+.student-dashboard .sd-footer-link {
+  margin-top: auto;
+  align-self: flex-end;
+  padding-top: 12px;
+}
+
+/* ---------- Attendance ---------- */
+.student-dashboard .sd-attendance {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.student-dashboard .sd-circle {
+  width: clamp(80px, 9cqi, 96px);
+  height: clamp(80px, 9cqi, 96px);
+  flex: none;
+  border-radius: 50%;
+  /* 60% navy, 35% blue (60%to95%), rest light */
+  background: conic-gradient(
+    var(--navy) 0 60%,
+    var(--blue) 60% 95%,
+    var(--line) 95% 100%
+  );
+  display: grid;
+  place-items: center;
+}
+
+.student-dashboard .sd-circle strong {
+  width: 75%;
+  height: 75%;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  font-size: clamp(14px, 1.8cqi, 18px);
+}
+
+.student-dashboard .sd-attendance ul {
+  flex: 1;
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.student-dashboard .sd-attendance li {
+  display: flex;
+  justify-content: space-between;
+  background: #f4f8fe;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.student-dashboard .sd-attendance li span::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.student-dashboard .sd-attendance li.absent span::before {
+  color: #8290a8;
+}
+
+/* ---------- Alerts & timeline ---------- */
+.student-dashboard .sd-alert {
+  background: #f4f8fe;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.student-dashboard .sd-alert p {
+  font-size: 12px;
+  margin: 4px 0;
+}
+
+.student-dashboard .sd-timeline li {
+  position: relative;
+  padding: 0 0 18px 20px;
+}
+
+.student-dashboard .sd-timeline li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.student-dashboard .sd-timeline li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 3.5px;
+  top: 13px;
+  bottom: -5px;
+  width: 1px;
+  background: #bcd2f2;
+}
+
+.student-dashboard .sd-timeline p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ---------- Responsive: tablet (container <= 1000px) ---------- */
+@container (max-width: 1000px) {
+  .student-dashboard .sd-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .student-dashboard .sd-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .student-dashboard .sd-courses {
+    grid-column: auto;
+  }
+}
+
+/* ---------- Responsive: small tablet (container <= 760px) ---------- */
+@container (max-width: 760px) {
+  .student-dashboard .sd-course-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .student-dashboard .sd-overall {
+    max-width: 100%;
+  }
+
+  .student-dashboard .sd-tutor h2,
+  .student-dashboard .sd-tutor p {
+    max-width: 65%;
+  }
+}
+
+/* ---------- Responsive: phone (container <= 600px) ---------- */
+@container (max-width: 600px) {
+  .student-dashboard {
+    font-size: 13px;
+  }
+
+  .student-dashboard .sd-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .student-dashboard .sd-course-list {
+    grid-template-columns: 1fr;
+  }
+
+  .student-dashboard .sd-overall {
+    flex-wrap: wrap;
+  }
+
+  .student-dashboard .sd-hero-img {
+    display: none;
+  }
+
+  .student-dashboard .sd-welcome {
+    padding: 14px 16px;
+  }
+
+  .student-dashboard .sd-stat-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .student-dashboard .sd-tutor h2,
+  .student-dashboard .sd-tutor p {
+    max-width: 100%;
+  }
+
+  .student-dashboard .sd-tutor img {
+    display: none;
+  }
+
+  .student-dashboard .sd-btn {
+    width: 100%;
+    white-space: normal;
+  }
+
+  .student-dashboard .sd-attendance {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .student-dashboard .sd-circle {
+    margin: 0 auto;
+  }
+}
